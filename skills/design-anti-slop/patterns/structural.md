@@ -16,6 +16,8 @@ Why it reads as slop: this is the structure of every SaaS landing page template 
 
 Remediation: ask what this hero is *arguing*. If the argument is "we are trustworthy and boring," the template fits. Most products have a stronger claim than that. Try: a specific customer screenshot, a single CTA with the actual action it performs, an asymmetric layout, or an editorial-style opener where the first visual element is a sentence, not a gradient button.
 
+When it's not slop: a centered hero is slop ONLY when combined with abstract demo + two-CTA template + logo strip; a centered hero with a specific real-content asset directly below it (a real product screenshot, a real entity rendered, a real quote with attribution) is fine. Centering is not the offense.
+
 ---
 
 ## S2 — Three-box feature grid
@@ -25,6 +27,8 @@ Signal: a section with three equal-sized cards in a row, each with a small Lucid
 Why it reads as slop: the single most repeated SaaS layout. Once you see it you cannot unsee it. It communicates almost nothing because the model has no specific features to talk about, so it makes the placeholders look nice and moves on.
 
 Remediation: refuse to generate this section as placeholder. If the user has not told you what the three features actually are, stop and ask. Then once you know the features, consider whether they belong in a grid at all — one feature with a real product demo beats three features with icons almost every time. Grids are appropriate only when the items are genuinely peer-level and comparable.
+
+When it's not slop: a three-box section with three genuinely peer-level real features — each with a real screenshot or a specific claim a competitor could not copy-paste — is fine. The slop is icons + two-word titles + filler descriptions.
 
 ---
 
@@ -36,6 +40,8 @@ Why it reads as slop: training data is full of templates that used those specifi
 
 Remediation: if the user has real customers worth naming, name them with proper attribution and ideally a sentence of context ("Linear runs their [specific thing] on this"). If they do not, cut the section. A blank space is more honest than a wall of other companies' logos. If a social-proof element is needed, consider a specific quote, a number that is actually true, or nothing.
 
+When it's not slop: real, recognizable customer logos with attribution and a sentence of context attached are fine; the slop is faded logos as a decorative strip with no claim and no source.
+
 ---
 
 ## S4 — Stock-feel testimonial carousel
@@ -45,6 +51,8 @@ Signal: quotes in cards with avatars, arranged as a carousel or 3-up grid. Names
 Why it reads as slop: both the quotes and the avatars are invented. Users can tell — not always consciously, but the effect is that the page stops being trusted from that section onward.
 
 Remediation: zero testimonials beats fake testimonials. If real testimonials exist, use one at full size with attribution and, ideally, link to the source (a public tweet, podcast, case study). One real quote carries the page; five fake ones sink it.
+
+When it's not slop: one real quote at full size with full attribution and a link to its source is fine; the slop is multiple invented testimonials with stock-feel avatars in a carousel.
 
 ---
 
@@ -56,6 +64,8 @@ Why it reads as slop: bento grids are the current default for "show lots of thin
 
 Remediation: ask what story the section is telling. If there is one thing the user should take away, show one thing larger. If there are multiple genuinely different product capabilities, a bento can work — but each tile has to earn its space with a real screenshot, a real number, or a real piece of content. A bento of placeholders is the strongest slop signal on the current web.
 
+When it's not slop: a bento layout where every tile carries a real screenshot, a real number, or a real piece of product content is fine when the page genuinely has multiple distinct capabilities to show; the slop is a bento of placeholders.
+
 ---
 
 ## S6 — Uniform-everything page
@@ -65,6 +75,8 @@ Signal: every card has the same padding, same radius, same shadow, same height. 
 Why it reads as slop: the model applied the default spacing token to everything because the prompt gave it no reason to emphasize anything. The page has no *tension*.
 
 Remediation: this is a design-system-level problem dressed as a styling problem. The fix is to decide what the three or four most important moments on the page are and let everything else recede. If the product has a real design system, hand off to `design:design-system`. If not, the short-term fix is to pick one element per page to break the uniform rhythm — a larger hero, a taller feature card, an off-grid quote — and let that be the page's anchor.
+
+When it's not slop: a deliberately flat utility tool (an admin panel, an internal dashboard, a data-entry app) where uniform rhythm IS the chosen language can be fine; the slop is uniform-by-default on a marketing or product page that needs hierarchy.
 
 ---
 
@@ -76,6 +88,8 @@ Why it reads as slop: these are the items every template ships with. They signal
 
 Remediation: the sidebar should reflect the product's information architecture, not a template's. Start from the user's actual primary tasks and name the nav items after those. If "Analytics" is really "Revenue" for this product, call it Revenue. If there is no analytics view in the MVP, do not add the item. An empty section is not a feature.
 
+When it's not slop: a sidebar whose items reflect the product's actual primary user tasks (named after what the user does, not after a template inventory) is fine, even if some items overlap with generic SaaS nav.
+
 ---
 
 ## S8 — Four-KPI-card row
@@ -86,6 +100,8 @@ Why it reads as slop: this is the stock dashboard opener. It almost never matche
 
 Remediation: ask what decision this dashboard supports. A dashboard that has a job shows the metrics that inform that job, in the relationships that matter — often that means one headline metric large, with supporting context, not four equal cards. If four peer metrics are genuinely right, give each one a time comparison, a target, or an annotation that explains when the number is good. A number floating in a card without a reference point is decoration.
 
+When it's not slop: four KPIs are fine when they genuinely answer one decision together and each carries a target/comparison/annotation; the slop is four metrics chosen because four fit in a row.
+
 ---
 
 ## S9 — The decorative chart
@@ -95,3 +111,5 @@ Signal: a chart that has no axis labels, no legend, no time range, no data sourc
 Why it reads as slop: the chart is there because the model thinks dashboards have charts. It is not answering a question.
 
 Remediation: every chart should answer one specific question the user has. Write the question as a sentence first, then pick the chart type and the fields. If no question can be named, cut the chart. A dashboard with three real charts is better than one with nine decorative ones.
+
+When it's not slop: a chart that answers one specific named question with real data, real axes, real time range, and a real source is fine; the slop is the decorative chart that decodes to no question at all.

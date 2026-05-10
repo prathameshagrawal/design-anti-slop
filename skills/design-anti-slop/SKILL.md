@@ -14,15 +14,27 @@ The skill does not own general design taste, accessibility, or copywriting. It o
 
 ## When to pick a mode
 
-There are two modes. They have different triggers, different UX, and different outputs. Do not merge them.
+There are three modes. They have different triggers, different UX, and different outputs. Do not merge them.
 
 **Mode A — pre-generation brief enforcer.** Trigger when the user asks Claude to *produce* a landing page, dashboard, or app UI and has not supplied a style brief. Signals: "build a landing page for X," "make me a SaaS homepage," "generate a dashboard," "mock up a hero section," "design an app for Y." If there is no brief, read `workflows/pre-gen-brief.md` and follow it before writing any code.
 
 **Mode B — post-generation audit.** Trigger when the user shares an existing design (screenshot, deployed URL, code file, Figma link, v0/Bolt/Lovable output) and asks for review. Signals: "does this look AI-generated," "critique this design," "what's wrong with this page," "make this less generic," "roast this landing page," or a bare screenshot with no instructions. Read `workflows/post-gen-audit.md` and follow it.
 
-**If the request is ambiguous** — e.g., the user pastes a draft and says "improve this" — default to Mode B. If the user then asks Claude to regenerate from scratch, enter Mode A at that point.
+**Mode C — iterative polish.** Trigger when the user has already accepted the page's structure and is asking for depth or richness, not regeneration. Signals: "make this better," "make the assets richer," "add some depth," "this still feels flat," "push it further," "what's missing." Read `workflows/iterative-polish.md`. The protocol is per-asset (inventory → rank → push from data-poor to data-rich → verify), and reactive cosmetic padding is forbidden.
+
+**If the request is ambiguous** — e.g., the user pastes a draft and says "improve this" — default to Mode B. If the user then asks Claude to regenerate from scratch, enter Mode A at that point. If the user accepts the structure and then asks to "go deeper," that's the handoff to Mode C.
 
 **If the request is a throwaway or exploratory** — e.g., "just give me something rough to play with" — skip brief enforcement, generate, but name the defaults you fell back on ("I used indigo because you didn't specify; swap to a semantic palette when you have one") so the user can see what's happening.
+
+## Saved preferences vs. per-project briefs
+
+Durable preferences saved to memory ("user prefers warm/editorial palettes," "user dislikes generic bento grids," "user always wants serif H1s") are **defaults to ECHO and CONFIRM, not constraints to silently enforce.** A preference that was right for last month's marketing site may be wrong for this week's compliance tool, and silently applying it strips the user's chance to redirect.
+
+At brief-time, surface saved prefs explicitly, e.g.:
+
+> Your saved prefs say [warm editorial palette, no bento grids, serif H1] — applying that here unless you want different for this project?
+
+Wait for confirmation (or a redirect) before injecting them into the brief. Treat saved prefs as *priors that bias the default answer to each axis*, not as answers themselves.
 
 ## The pattern catalog
 
