@@ -8,6 +8,8 @@ The failure mode to avoid is *flagging everything*. A design that uses Inter and
 
 Always run all three. Do not skip layer 3 because layer 1 issues were obvious; layer 3 problems are almost always the most important ones and the ones the user cannot fix by swapping tokens.
 
+**Before flagging any hit, check the pattern's "When it's not slop" line in the catalog.** Each entry now carries one. If the design is the *not-slop* variant — purple-when-brand-is-genuinely-purple, real customer logos with attribution, a centered hero with a real-content asset below it, a bento where every tile carries real content — do **not** flag it. The "When it's not slop" lines are part of the audit, not a footnote. A pattern match that turns out to be the not-slop variant produces zero score, not a soft mention.
+
 ### Pass 1 — Visual (V1–V9)
 
 Read `patterns/visual.md` if you need a refresher. Scan the design for:
@@ -56,13 +58,15 @@ C5 is the subtlest of these and usually needs a re-read. If the page could be ed
 
 ## Scoring — how many hits matter?
 
+*Count only **confirmed-slop-variant hits** — patterns where the design exhibits the slop variant per the catalog's "When it's not slop" line, not raw pattern matches. A page with purple-on-a-genuinely-purple-brand and real attributed logos has zero hits, not three.*
+
 Rough calibration:
 
-- **0 hits across all layers** → not slop. Say so plainly.
-- **1–2 layer-1 hits only** → undistinctive but fine. Mention them, do not lead with them.
-- **Any single layer-2 hit** → worth flagging; structural issues compound.
-- **Any layer-3 hit (especially C1, C4, C5)** → this is the headline of the audit regardless of what else is present.
-- **Layer-1 + layer-2 + layer-3 all present** → canonical slop. Work from layer 3 down.
+- **0 confirmed hits across all layers** → not slop. Say so plainly.
+- **1–2 layer-1 confirmed hits only** → undistinctive but fine. Mention them, do not lead with them.
+- **Any single layer-2 confirmed hit** → worth flagging; structural issues compound.
+- **Any layer-3 confirmed hit (especially C1, C4, C5)** → this is the headline of the audit regardless of what else is present.
+- **Layer-1 + layer-2 + layer-3 confirmed all present** → canonical slop. Work from layer 3 down.
 
 ## Writing the audit
 

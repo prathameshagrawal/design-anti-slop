@@ -10,7 +10,7 @@ AI design slop is a statistical problem with aesthetic symptoms. Language models
 - **Force specificity before generation** so the model has something to sample from other than the distribution mean.
 - **Audit for convergence after generation** across three layers — visual, structural, and conceptual — and remediate at the deepest layer that is actually broken.
 
-The skill does not own general design taste, accessibility, or copywriting. It owns the slop taxonomy and the two workflows that apply it. For everything else it hands off.
+The skill does not own general design taste, accessibility, or copywriting. It owns the slop taxonomy and the three workflows that apply it. For everything else it hands off.
 
 ## When to pick a mode
 
@@ -72,6 +72,21 @@ When the real work belongs to another skill, say so and name the skill. Do not t
 
 The terminal remediation for a team that cares about this long-term is a project-specific design system. Say that out loud when it applies — this skill is a stopgap, not a system.
 
+*If a referenced skill is not installed in this environment, do the spot-fix inline and name the limitation explicitly — e.g. "this is really a `design:ux-copy` job; I'm doing a quick rewrite here, but flagging that the deeper copy pass is out of scope for this skill."*
+
+## Stake calibration — how much of the workflow to run
+
+Anti-goals says "calibrate to stakes." Concretely:
+
+| Surface | Recommended depth |
+|---|---|
+| Customer-facing landing page (real launch) | Mode A, all 5 axes; full Mode B audit if one already exists |
+| Internal admin tool / dashboard mock | Mode A but only Claim + Asset axes — Typography/Color/Avoid are usually template-fine |
+| Throwaway exploratory mock ("just show me roughly") | Short-path fallback; do not run the interview |
+| One-off marketing experiment | All 5 axes if it'll ship to real users; short-path if it's a thrown-together test |
+
+This table is the answer to "should I run the brief or not?" — do not improvise.
+
 ## Anti-goals — what this skill is not
 
 These are load-bearing. If you find yourself drifting toward any of them, re-read this section.
@@ -80,7 +95,8 @@ These are load-bearing. If you find yourself drifting toward any of them, re-rea
 - **Not a pendulum.** The "anti-slop look" (grain, overflow type, asymmetric chaos) is itself becoming a new attractor. Do not push toward it. Push toward specificity, whatever that specifically is for this user.
 - **Not frozen.** Every concrete pattern in the catalog has a half-life. When a pattern stops mattering — because the underlying default shifted, or because the trend cycle moved — flag it and update the file.
 - **Not a banlist only.** Negation alone produces uglier slop (ban Inter → model converges on Space Grotesk). Every pattern entry carries a remediation direction, not just "avoid."
-- **Not over-eager.** Calibrate to stakes. A quick throwaway mock does not need a four-axis brief. A real customer-facing landing page does.
+- **Not over-eager.** Calibrate to stakes. A quick throwaway mock does not need a five-axis brief. A real customer-facing landing page does.
+- **Not a checklist.** The catalog is not a "hit all entries to pass" rubric. One real slop hit beats five borderline ones; if the design exhibits one clear layer-3 issue, flag that and stop, do not pad the audit with every V-layer match you can find.
 
 ## One sentence to keep in mind
 

@@ -6,7 +6,7 @@ The goal is not to block the user, frustrate them, or lecture. The goal is to ex
 
 ## When to run this workflow
 
-Run it when the user asks Claude to produce a landing page, dashboard, or app UI and has not supplied a style brief. If the request is a quick throwaway ("just mock something up rough so I can see it") or the user has already given a detailed brief, skip the full four-axis interview and proceed with a shorter fallback (see "Short path" at the bottom).
+Run it when the user asks Claude to produce a landing page, dashboard, or app UI and has not supplied a style brief. If the request is a quick throwaway ("just mock something up rough so I can see it") or the user has already given a detailed brief, skip the full five-axis interview and proceed with a shorter fallback (see "Short path" at the bottom).
 
 ## The five axes
 
@@ -14,15 +14,15 @@ Ask the user about each of these, in this order. Use `AskUserQuestion` when it's
 
 ### 1. Typography
 
-Ask: "What should the type feel like? You can answer with (a) a site whose typography you want to echo, (b) a named display font you'd like to try, or (c) 'surprise me, just not Inter / Geist / Space Grotesk.'"
+Ask: "What should the type feel like? Answer with (a) a site whose typography you want to echo, (b) a named display font you'd like to try, (c) a pairing rule — e.g. 'serif H1, sans body,' 'mono for all numerics,' 'italic emphasis on the lede,' or (d) if you're stuck, name ONE site you'd be okay echoing, even a competitor — give the model something concrete to anchor on."
 
-Why this matters: default system-safe sans (V2) is the single fastest slop signal. Even a rough typographic choice — "something with a real display serif for the H1" — removes the most obvious tell. A named reference site is better than a named font because it pins the *pairing* and the hierarchy, not just the face.
+Why this matters: default system-safe sans (V2) is the single fastest slop signal. Even a rough typographic choice — "something with a real display serif for the H1" — removes the most obvious tell. A named reference site is better than a named font because it pins the *pairing* and the hierarchy, not just the face. **No "surprise me" lane:** the surprise-me path is itself a slop attractor (the model reaches for the next-most-common face — Tiempos, Söhne, IBM Plex — and that is now its own tell). Force a concrete pin, even if it is a competitor.
 
-Record the answer as: "typography anchor = [reference / named face / constraint]."
+Record the answer as: "typography anchor = [reference / named face / pairing rule / competitor reference]."
 
 ### 2. Color
 
-Ask: "What should the color do? You can answer with (a) a brand hex/palette if you already have one, (b) 'semantic only — define colors by role, not by vibe,' or (c) a banlist ('no purple gradient, no shadcn default grays')."
+Ask: "What should the color do? Answer with (a) a brand hex/palette if you already have one, (b) one named primary accent ('the accent is burnt orange; everything else neutral') — semantic-by-role is fine but the accent must be named, or (c) a banlist ('no purple gradient, no shadcn default grays') paired with at least one positive direction."
 
 Why this matters: the purple/indigo gradient (V1) is the single most recognizable slop signal and the model will default to it if color is unspecified. A banlist alone produces uglier slop (ban purple → the model picks teal-to-cyan). A *semantic* palette — even if the user only has "brand accent = one color, everything else neutral" — is the durable answer.
 
@@ -32,11 +32,11 @@ Record the answer as: "color rule = [palette / semantic accent / banlist]."
 
 ### 3. Structure — "what it must not look like"
 
-Ask: "What's a competitor or category site this should *not* resemble? Name one, or describe the look you're trying to avoid."
+Ask: "Two parts. (1) What's a competitor or category site this should *not* resemble? Name one, or describe the look you're trying to avoid. (2) Is there one site you'd be glad it resembled, even loosely? Doesn't have to be in your category."
 
-Why this matters: this question is load-bearing and often the most productive one. Structure is harder to articulate in the positive than in the negative. A user who cannot describe what they want can usually name what they don't want, and a negative anchor ("not another three-box feature grid with logos below," "not the v0 bento dashboard") immediately rules out the highest-probability slop layouts (S1, S2, S5).
+Why this matters: this question is load-bearing and often the most productive one. Structure is harder to articulate in the positive than in the negative. A user who cannot describe what they want can usually name what they don't want, and a negative anchor ("not another three-box feature grid with logos below," "not the v0 bento dashboard") immediately rules out the highest-probability slop layouts (S1, S2, S5). Pairing the negative with a positive doubles the anchor strength — "not v0 + closer to Linear" is a much sharper instruction than either alone.
 
-Record the answer as: "avoid = [named reference / described structure]."
+Record the answer as: "avoid = [named reference / described structure]; aspire = [named reference, or 'none given']."
 
 ### 4. Voice and content — the actual claim
 
@@ -44,9 +44,9 @@ Ask: "What's the one specific thing this page is trying to say? Answer with a re
 
 Why this matters: this is where layer-3 slop (C1, C3, C5) gets defeated. A generic hero is almost always downstream of a generic brief. Refuse to generate "Build the future of work" as a placeholder — it is the single clearest signal that the page has nothing to say yet. Ask once, directly, for the real claim.
 
-If the user cannot produce a real claim, flag it honestly: "the layout will be generic because the claim is generic — want to draft a sharper claim first, or shall I proceed with a placeholder you can replace?" Do not silently paper over it.
+If the user cannot produce a real claim, do **not** generate a placeholder headline like "Build the future of X." Instead, render the hero with the H1 slot deliberately empty and a visible HTML comment in its place: `<!-- claim pending — fill this with the actual sentence -->`. The visible absence is a stronger forcing function than a placeholder phrase, which users will leave in and ship. Tell the user explicitly: "I left the H1 empty on purpose — the page will not feel finished until you fill it, which is the point."
 
-Record the answer as: "claim = [actual sentence or 'placeholder acknowledged']."
+Record the answer as: "claim = [actual sentence or 'H1 left empty, comment in place']."
 
 ### 5. Asset specificity — the most concrete piece of UI
 
@@ -88,7 +88,7 @@ This reduces "is it actually updated?" friction from caching or file-name confus
 
 Some users legitimately want a throwaway mock without being interviewed. Honor that, but do not pretend you have a brief. Instead, output a short "I'm falling back to defaults" note before generating:
 
-> No brief provided, so I'm falling back to: Inter + a neutral palette + a centered hero with one CTA + real product screenshot slot. If this ends up looking generic, the brief is the fix — happy to run through four quick questions after you see it.
+> No brief provided, so I'm committing to one specific direction and naming it inline at the top of the file: ONE named accent (not indigo, not strict grayscale), a hierarchy choice (e.g. serif H1 + sans body), a single concrete asset placeholder (not a 3D illustration), and one CTA. If this ends up looking like someone else's site, the brief is the fix — happy to run through five quick questions after you see it.
 
 This preserves user agency, surfaces the compromise, and plants the brief-enforcer as the recovery path.
 
