@@ -4,7 +4,9 @@ This is the damaging layer. A design can have perfect typography and a tasteful 
 
 A fix at this layer usually means cutting sections, re-ordering priority, or changing the argument the page is trying to make — not restyling. That is the point.
 
-Entries use four fields: **Signal**, **Why it reads as slop**, **Remediation**.
+Entries use five fields: **Signal** (what you see), **Why it reads as slop** (the root cause), **Remediation** (the direction when avoiding the pattern), **When it's not slop** (the conditions under which this pattern is *not* slop — check this gate *before* flagging in audit mode), and **How to keep it tasteful** (positive direction for the tasteful variant, used in generation mode).
+
+**All entries in this file are tagged `execution-sensitive`:** each S-pattern has a tasteful variant *when executed with real content*. The "How to keep it tasteful" line tells you how to do it well; the "When it's not slop" line tells you when not to flag it in audit mode. Counterpart files: `visual.md` (also `execution-sensitive`), `conceptual.md` (tagged `always-slop`).
 
 ---
 
@@ -18,6 +20,8 @@ Remediation: ask what this hero is *arguing*. If the argument is "we are trustwo
 
 When it's not slop: a centered hero is slop ONLY when combined with abstract demo + two-CTA template + logo strip; a centered hero with a specific real-content asset directly below it (a real product screenshot, a real entity rendered, a real quote with attribution) is fine. Centering is not the offense.
 
+How to keep it tasteful: directly below the H1, render a *specific* piece of real product content (an actual decision row, a real ticket, a live metric, a real customer screenshot) — not a 3D illustration, not a logo strip; pair the centering with ONE primary CTA tied to the actual product action, not two abstract verbs. Centering with real content asserts focus; centering with abstraction reads as template.
+
 ---
 
 ## S2 — Three-box feature grid
@@ -29,6 +33,8 @@ Why it reads as slop: the single most repeated SaaS layout. Once you see it you 
 Remediation: refuse to generate this section as placeholder. If the user has not told you what the three features actually are, stop and ask. Then once you know the features, consider whether they belong in a grid at all — one feature with a real product demo beats three features with icons almost every time. Grids are appropriate only when the items are genuinely peer-level and comparable.
 
 When it's not slop: a three-box section with three genuinely peer-level real features — each with a real screenshot or a specific claim a competitor could not copy-paste — is fine. The slop is icons + two-word titles + filler descriptions.
+
+How to keep it tasteful: each box must carry a real screenshot or a specific verb-noun claim that names what the product actually does ("Approve invoices from Slack" with a real Slack thread mock — not "Seamless Collaboration" with a generic icon), and the three items must be genuinely peer-level — three facets of one capability, not three unrelated features stapled together; if you can't write a specific claim for all three, the section should have one feature, not three.
 
 ---
 
@@ -42,6 +48,8 @@ Remediation: if the user has real customers worth naming, name them with proper 
 
 When it's not slop: real, recognizable customer logos with attribution and a sentence of context attached are fine; the slop is faded logos as a decorative strip with no claim and no source.
 
+How to keep it tasteful: name 2-4 logos (not 8), pair each with a one-line attribution of what they actually use the product for ("Linear uses [product] for their on-call rotation"), and consider whether one strong customer story replaces the whole strip — three logos with context beat eight without; render the logos in their real brand colors at high opacity, not desaturated to 30%.
+
 ---
 
 ## S4 — Stock-feel testimonial carousel
@@ -53,6 +61,8 @@ Why it reads as slop: both the quotes and the avatars are invented. Users can te
 Remediation: zero testimonials beats fake testimonials. If real testimonials exist, use one at full size with attribution and, ideally, link to the source (a public tweet, podcast, case study). One real quote carries the page; five fake ones sink it.
 
 When it's not slop: one real quote at full size with full attribution and a link to its source is fine; the slop is multiple invented testimonials with stock-feel avatars in a carousel.
+
+How to keep it tasteful: one quote at full size with a real attributed source (name, role, company) and a link to the original (tweet, podcast timestamp, public case study); the link is load-bearing — it converts a quote from claim into evidence. Quote the customer's actual words verbatim from the source, not a polished paraphrase, and prefer specificity over praise ("cut our weekly close from 4 days to 6 hours" beats "amazing tool, changed everything").
 
 ---
 
@@ -66,6 +76,8 @@ Remediation: ask what story the section is telling. If there is one thing the us
 
 When it's not slop: a bento layout where every tile carries a real screenshot, a real number, or a real piece of product content is fine when the page genuinely has multiple distinct capabilities to show; the slop is a bento of placeholders.
 
+How to keep it tasteful: one tile takes 50%+ of the grid and earns it with a real demo or live metric, the remaining tiles vary in proportion (no uniform masonry), and each tile answers one specific question — "what does this product let me do?" — not "what's another thing we built"; a bento should feel like a curated set of evidence, not a feature-dump in tile form.
+
 ---
 
 ## S6 — Uniform-everything page
@@ -77,6 +89,8 @@ Why it reads as slop: the model applied the default spacing token to everything 
 Remediation: this is a design-system-level problem dressed as a styling problem. The fix is to decide what the three or four most important moments on the page are and let everything else recede. If the product has a real design system, hand off to `design:design-system`. If not, the short-term fix is to pick one element per page to break the uniform rhythm — a larger hero, a taller feature card, an off-grid quote — and let that be the page's anchor.
 
 When it's not slop: a deliberately flat utility tool (an admin panel, an internal dashboard, a data-entry app) where uniform rhythm IS the chosen language can be fine; the slop is uniform-by-default on a marketing or product page that needs hierarchy.
+
+How to keep it tasteful: if the product genuinely *is* a utility tool, commit to flat rhythm as the chosen language across every surface and remove decorative breaks; if it's a customer-facing page, pick three priority elements per page (one hero moment, one anchor metric, one closing CTA) and let them break the rhythm with deliberate weight — larger, taller, off-grid, or in a contrasting surface treatment.
 
 ---
 
@@ -90,6 +104,8 @@ Remediation: the sidebar should reflect the product's information architecture, 
 
 When it's not slop: a sidebar whose items reflect the product's actual primary user tasks (named after what the user does, not after a template inventory) is fine, even if some items overlap with generic SaaS nav.
 
+How to keep it tasteful: name nav items after the user's actual primary tasks (verbs over nouns where possible: "Approve invoices" over "Invoices"), group items by user workflow rather than by domain ("Daily review" + "Month-end close" beats "Reports" + "Analytics"), and omit any item that doesn't have a real destination — empty sections are debt, not features.
+
 ---
 
 ## S8 — Four-KPI-card row
@@ -102,6 +118,8 @@ Remediation: ask what decision this dashboard supports. A dashboard that has a j
 
 When it's not slop: four KPIs are fine when they genuinely answer one decision together and each carries a target/comparison/annotation; the slop is four metrics chosen because four fit in a row.
 
+How to keep it tasteful: each KPI carries a target, a time comparison, AND an annotation that names when the number is good ("+12% WoW, on track for Q4 $50k target"); if you can't write that annotation for all four cards, you have fewer than four real KPIs and the row should shrink to one headline metric large with the rest as supporting context.
+
 ---
 
 ## S9 — The decorative chart
@@ -113,3 +131,5 @@ Why it reads as slop: the chart is there because the model thinks dashboards hav
 Remediation: every chart should answer one specific question the user has. Write the question as a sentence first, then pick the chart type and the fields. If no question can be named, cut the chart. A dashboard with three real charts is better than one with nine decorative ones.
 
 When it's not slop: a chart that answers one specific named question with real data, real axes, real time range, and a real source is fine; the slop is the decorative chart that decodes to no question at all.
+
+How to keep it tasteful: write the question the chart answers as a sentence in the chart title ("How is signup conversion trending this quarter?"), use real axes with real units and a real time range, and include a data source line in the footer ("Source: production analytics, updated 2026-05-09"); a chart that can't be summarized in one specific question shouldn't be on the page.

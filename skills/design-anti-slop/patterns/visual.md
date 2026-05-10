@@ -2,7 +2,9 @@
 
 The surface layer. These are the signals every designer on X now lists — easiest to detect, easiest to swap, and therefore the *shortest-lived* as anti-slop criteria. The next training cycle will shift them. Use them for same-day detection, but never stop the audit here: a design that fixes V1–V9 and still exhibits S or C patterns is still slop.
 
-Entries use four fields: **Signal** (what you actually see on screen), **Why it reads as slop** (the root cause, so the remediation isn't just token-swapping), and **Remediation** (the direction, not a single prescription).
+Entries use five fields: **Signal** (what you actually see on screen), **Why it reads as slop** (the root cause), **Remediation** (the direction when avoiding the pattern), **When it's not slop** (the conditions under which this pattern is *not* slop — check this gate *before* flagging in audit mode), and **How to keep it tasteful** (positive direction for the tasteful variant, used in generation mode).
+
+**All entries in this file are tagged `execution-sensitive`:** each V-pattern has a tasteful variant. The "How to keep it tasteful" line makes this catalog a generation handbook as well as a slop-detection list. Counterpart files: `structural.md` (also `execution-sensitive`), `conceptual.md` (tagged `always-slop` — those patterns have no tasteful variant).
 
 ---
 
@@ -16,6 +18,8 @@ Remediation: do not just swap the hue (that produces green slop). Ask whether co
 
 When it's not slop: when the brand genuinely *is* purple/indigo (Figma, Linear, Stripe have used purple meaningfully) or when the gradient encodes a specific product state — the slop is purple-as-default, not purple as a real choice.
 
+How to keep it tasteful: anchor the gradient in two specific hues that *mean* something (a state transition, a brand moment), use it in ONE load-bearing location (the primary CTA, not the whole hero), and surround it with neutral so the gradient reads as deliberate rather than as decoration.
+
 ---
 
 ## V2 — Single-weight geometric sans with no typographic hierarchy
@@ -27,6 +31,8 @@ Why it reads as slop: the absence of a typographic decision is what registers as
 Remediation: pick the hierarchy first — decide what the H1 is doing that the subhead is not — and let that drive the weight/size/tracking choices. A display serif for headlines, or a strong weight contrast between heading and body, is usually enough to read as intentional.
 
 When it's not slop: a system sans is fine when paired with strong scale/weight contrast and a deliberate hierarchy decision — the slop is the absence of typographic tension, not Inter or Geist as faces.
+
+How to keep it tasteful: pair strong scale and weight contrast (Black 48px H1 over Regular 16px body), vary tracking by role (-2% on display, +2% on small caps), and let one type moment break the system — a serif callout, a mono caption — so the page has tension instead of uniformity.
 
 ---
 
@@ -40,6 +46,8 @@ Remediation: a hero headline earns emphasis through the *claim* it makes, not th
 
 When it's not slop: a single moment of gradient text — a brand mark, a one-word emphasis inside an otherwise flat headline — is fine; the slop is gradient as the entire H1 treatment.
 
+How to keep it tasteful: limit the gradient to one word or one phrase inside an otherwise flat H1, use two brand-meaningful colors (not the default violet-to-pink), and tie the treatment to a specific concept — the gradient should be *about* something (a product state, a brand verb), not just decorative emphasis.
+
 ---
 
 ## V4 — Uniform `rounded-2xl` / 16px radius on every surface
@@ -51,6 +59,8 @@ Why it reads as slop: Tailwind and shadcn both nudge toward `rounded-xl`/`rounde
 Remediation: use radius as a signal, not as a default. Buttons and inputs can be more rounded; large content containers can be less so (or square). Some of the most distinctive designs pair a single sharp corner system with one exception, not a uniform radius token applied 40 times.
 
 When it's not slop: a deliberately uniform radius system (iOS-style, or a brand decision to be soft everywhere) is fine when the choice is intentional and held across the whole product — the slop is `rounded-2xl` as the unconsidered default.
+
+How to keep it tasteful: commit to a deliberate radius *system* — e.g., 16px for interactive elements, 4px for content containers, square for editorial moments — and apply it consistently across every product surface so the choice reads as a system rather than as a Tailwind default; one exception that breaks the pattern intentionally is the most distinctive move.
 
 ---
 
@@ -64,6 +74,8 @@ Remediation: decide whether icons are decorative or functional. If decorative, c
 
 When it's not slop: distinguish (a) decorative-icon-soup — Lucide-everywhere stamping out three-box grids, 48×48 rounded squares, identical stroke weight — which *is* slop; from (b) functional/semantic icons — status indicators, integration marks, navigation chrome, inline icons in copy, or a custom-drawn in-house family — which are fine and often necessary. Do not globally negate icons; negate the *soup*.
 
+How to keep it tasteful: either commission an in-house icon family with a distinctive stroke or duotone treatment, or reserve stock icons for functional roles (status, integration marks, nav chrome) and never as decoration in feature grids; size and weight should vary by role — hero-level filled, inline outlined small — not be uniform 24px stamps.
+
 ---
 
 ## V6 — Ubiquitous `shadow-sm` / 0.1 opacity drop shadow
@@ -75,6 +87,8 @@ Why it reads as slop: "technically clean, emotionally invisible" (prg.sh). Shado
 Remediation: tie shadows to elevation meaning. Floating elements (modals, popovers) get real shadows; in-flow cards may need none. Or replace shadows with border-only surfaces for a flatter language. Uniform light shadows are almost always the wrong call.
 
 When it's not slop: shadows that genuinely encode an elevation hierarchy (modal > popover > floating card > flat surface) are fine; the slop is `shadow-sm` applied uniformly as visual padding.
+
+How to keep it tasteful: define a clear elevation ladder (1 = card on surface, 2 = popover, 3 = modal, 4 = drag-state) and use it consistently, replace `shadow-sm` on in-flow content with thin borders, and reserve actual shadow for elements that genuinely float over other content; the same `shadow-md` on every card means nothing — it's just visual noise with a Tailwind class.
 
 ---
 
@@ -88,6 +102,8 @@ Remediation: subtract them. If the hero feels empty without them, the real probl
 
 When it's not slop: an abstract shape is fine when it visualizes the product itself (a network mesh for a graph database, a waveform for an audio tool, a particle field for a physics sim); the slop is decoration with no referent.
 
+How to keep it tasteful: tie the shape to product semantics — the abstract form should reference what the product actually does (mesh for graph, waveform for audio, field for physics) — and animate it to encode real state (loading, processing, ambient activity); if the shape would still make sense as the product's app icon, it's earning its space.
+
 ---
 
 ## V8 — Glassmorphic cards on a purple backdrop
@@ -100,6 +116,8 @@ Remediation: do not reach for glass by default. Use it only when there is a laye
 
 When it's not slop: real layered composition — a panel that genuinely floats over meaningful content the user needs to still perceive — can use transparency to communicate depth; the slop is glass-as-skin on flat purple backgrounds.
 
+How to keep it tasteful: use transparency only when there's meaningful content behind that the user genuinely benefits from continuing to perceive (a nav panel over scrolling content, a modal over a live data view), keep the blur restrained (12-24px, not 60px), and never stack glass over glass — one layer of transparency, not three.
+
 ---
 
 ## V9 — AI-generated "3D clay" illustrations
@@ -111,3 +129,5 @@ Why it reads as slop: these are the image-model equivalent of the purple gradien
 Remediation: use the actual product screenshot. If a custom illustration is needed and a designer isn't available, a flat vector in a real illustration system (Figma, a shared style) beats AI 3D clay for distinctiveness almost every time. If the product isn't visually ready to show, say so with words and screenshots of real work, not with a stock-feel 3D render.
 
 When it's not slop: bespoke commissioned illustration, or 3D rendering for a product that genuinely deals in 3D (a CAD tool, a game engine, a 3D modeling app), is fine; the slop is generic AI-rendered 3D clay as filler in a hero that has nothing else to show.
+
+How to keep it tasteful: commission bespoke illustration in a distinctive medium (claymation, isometric line, photographic composite), or limit 3D to products that genuinely deal in 3D space (CAD, game engines, modeling tools); a single weak generic render contaminates the whole page, so if you can't commit to bespoke, use a real product screenshot instead and tell the truth about the visual.

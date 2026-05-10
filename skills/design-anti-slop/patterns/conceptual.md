@@ -2,7 +2,9 @@
 
 The hardest layer, and the one that separates "AI output that happens to look okay" from "a real product someone would remember." No amount of color-swapping fixes it. If a design is broken at this layer, visual and structural fixes are cosmetic.
 
-Entries use four fields: **Signal**, **Why it reads as slop**, **Remediation**.
+Entries use three fields: **Signal**, **Why it reads as slop**, and **Remediation**.
+
+**All entries in this file are tagged `always-slop`:** these patterns are about *fake content* — hollow claims, invented stats, missing functional states, no point of view — not about design choices with tasteful variants. There is no "How to keep it tasteful" line in C-entries because the tasteful version is the *opposite* of the pattern (real claim, real stats, real states, real POV), not a refinement of it. The Remediation field is the only direction; if you're auditing and you confirm a C-hit, flag it without looking for "When it's not slop" mitigation. Counterpart files: `visual.md` and `structural.md` (both tagged `execution-sensitive` — those patterns have tasteful variants and carry a "How to keep it tasteful" line).
 
 C1, C2, and C6 are primarily copy problems. For anything beyond a spot-fix on these, hand off to `design:ux-copy` — this skill flags them and proposes direction, but `ux-copy` owns actually writing replacements.
 
